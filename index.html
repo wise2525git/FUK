@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九州夏日紀行 Fukuoka &amp; Kumamoto｜7 Days 6 Nights</title>
+  <meta name="description" content="2026.08.04 - 08.10 九州七天六夜夏日旅遊行程：福岡、久留米、高千穗、太宰府、熊本。" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi:  '#F7F4EE',
+            sand:   '#F2EDE3',
+            kon:    '#1B3A5B',
+            konDeep:'#10243C',
+            yoru:   '#080D1C',   /* 夜空 */
+            matcha: '#7C8A5A',
+            sumi:   '#3C3A36',
+            aka:    '#C9586C',
+            kin:    '#E0B24C',   /* 金・煙火 */
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans:  ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { letter-spacing: 0.02em; overflow-x: hidden; }
+    ::selection { background: rgba(27,58,91,.85); color: #F7F4EE; }
+
+    /* ============ 玻璃擬態 ============ */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.38));
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      backdrop-filter: blur(18px) saturate(1.5);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 8px 32px rgba(27,58,91,.10), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .glass-dark {
+      background: linear-gradient(150deg, rgba(20,32,60,.55), rgba(10,16,34,.40));
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      backdrop-filter: blur(16px) saturate(1.3);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14);
+    }
+
+    /* ============ 卡片 hover：上浮 + 陰影 ============ */
+    .card-hover {
+      transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1);
+      will-change: transform;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 60px -18px rgba(27,58,91,.35), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    /* ============ 3D 傾斜 + 滑鼠跟隨光暈 ============ */
+    .tilt { position: relative; transform-style: preserve-3d; }
+    .tilt::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.30), transparent 55%);
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none;
+    }
+    .tilt:hover::after { opacity: 1; }
+
+    /* ============ 光澤掃過 (shine sweep) ============ */
+    .shine { position: relative; overflow: hidden; }
+    .shine::before {
+      content: '';
+      position: absolute; inset: -2px;
+      background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+      transform: translateX(-130%) skewX(-8deg);
+      transition: transform .9s cubic-bezier(.22,1,.36,1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .shine:hover::before { transform: translateX(130%) skewX(-8deg); }
+
+    /* ============ Hero 進場 ============ */
+    @keyframes fade-up-in {
+      from { opacity: 0; transform: translateY(34px); filter: blur(6px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+    }
+    .hero-rise { opacity: 0; animation: fade-up-in 1.3s cubic-bezier(.22,1,.36,1) forwards; }
+    .hero-rise-1 { animation-delay: .25s; }
+    .hero-rise-2 { animation-delay: .55s; }
+    .hero-rise-3 { animation-delay: .9s; }
+    .hero-rise-4 { animation-delay: 1.25s; }
+    .hero-rise-5 { animation-delay: 1.6s; }
+
+    /* ============ Hero 天空緩慢放大 ============ */
+    @keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+    .hero-sky { animation: slow-zoom 36s ease-in-out infinite alternate; will-change: transform; }
+
+    /* ============ 文字微光流動 ============ */
+    @keyframes shimmer { to { background-position: -200% center; } }
+    .shimmer-text {
+      background: linear-gradient(90deg, #1B3A5B 30%, #7C8A5A 45%, #C9586C 55%, #1B3A5B 70%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    /* ============ 漂浮雲 ============ */
+    @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,.55);
+      border-radius: 9999px;
+      filter: blur(22px);
+      animation: drift linear infinite;
+    }
+
+    /* ============ 光斑 (aurora blobs，給玻璃折射用) ============ */
+    @keyframes blob-float {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(60px,-50px) scale(1.18); }
+      100% { transform: translate(-40px,40px) scale(.92); }
+    }
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      animation: blob-float 16s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    /* ============ 捲動提示 ============ */
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0); opacity: .65; }
+      50%      { transform: translateY(12px); opacity: 1; }
+    }
+    .scroll-hint { animation: gentle-float 2.6s ease-in-out infinite; }
+
+    /* ============ 時間軸 ============ */
+    .tl-track { background: rgba(27,58,91,.14); }
+    .tl-fill {
+      background: linear-gradient(180deg, #1B3A5B, #7C8A5A 60%, #C9586C);
+      height: 0%;
+      transition: height .25s linear;
+      box-shadow: 0 0 12px rgba(124,138,90,.5);
+    }
+    .tl-dot {
+      transform: translateX(-50%) scale(.7);
+      opacity: .4;
+      transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .5s, box-shadow .5s;
+      box-shadow: 0 0 0 5px rgba(247,244,238,1);
+    }
+    .tl-dot.lit {
+      transform: translateX(-50%) scale(1.15);
+      opacity: 1;
+      box-shadow: 0 0 0 5px rgba(247,244,238,1), 0 0 18px 2px rgba(27,58,91,.45);
+    }
+
+    /* ============ 花火段落：星空 + 水面 ============ */
+    .night-sky {
+      background:
+        radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(1px 1px   at 28% 42%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1.4px 1.4px at 45% 12%, rgba(255,255,255,.8), transparent 60%),
+        radial-gradient(1px 1px   at 62% 30%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(1.3px 1.3px at 78% 16%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(1px 1px   at 90% 38%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1px 1px   at 8% 55%,  rgba(255,255,255,.5), transparent 60%),
+        radial-gradient(1.2px 1.2px at 55% 50%, rgba(255,255,255,.5), transparent 60%),
+        linear-gradient(180deg, #060A16 0%, #0B1426 45%, #14253F 72%, #0A1322 72.2%, #060B15 100%);
+    }
+    @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    .night-sky::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(1px 1px at 20% 25%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 70% 22%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 38% 35%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1px 1px at 85% 48%, rgba(255,255,255,.5), transparent 60%);
+      animation: twinkle 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    /* 水面微光 */
+    @keyframes water-glint { 0% { background-position: 0 0; } 100% { background-position: 220px 0; } }
+    .water-sheen {
+      background: repeating-linear-gradient(90deg,
+        transparent 0 26px, rgba(160,200,255,.05) 26px 40px,
+        transparent 40px 78px, rgba(224,178,76,.05) 78px 96px);
+      animation: water-glint 9s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    /* ============ 水滴漣漪 (雨點落在川面) ============ */
+    @keyframes ripple-ring {
+      0%   { transform: translate(-50%,-50%) scale(.1); opacity: .8; }
+      100% { transform: translate(-50%,-50%) scale(1);  opacity: 0; }
+    }
+    .ripple {
+      position: absolute;
+      width: 110px; height: 26px;
+      border: 1.5px solid rgba(190,215,255,.5);
+      border-radius: 50%;
+      transform: translate(-50%,-50%) scale(.1);
+      animation: ripple-ring 4.2s cubic-bezier(.16,.84,.44,1) infinite;
+      pointer-events: none;
+    }
+
+    /* ============ 玻璃上的凝結水珠 ============ */
+    @keyframes drop-slide {
+      0%   { transform: translateY(0) scaleY(1); opacity: 0; }
+      8%   { opacity: .9; }
+      70%  { transform: translateY(46px) scaleY(1.25); opacity: .7; }
+      100% { transform: translateY(110px) scaleY(1.4); opacity: 0; }
+    }
+    .drop {
+      position: absolute;
+      width: 7px; height: 11px;
+      border-radius: 46% 54% 60% 60% / 38% 38% 62% 62%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 18%, rgba(200,225,255,.45) 45%, rgba(160,195,240,.12) 75%);
+      box-shadow: 0 1px 3px rgba(0,0,0,.25);
+      animation: drop-slide 7s ease-in infinite;
+      pointer-events: none;
+    }
+
+    /* ============ 點擊水波紋 ============ */
+    @keyframes click-ripple {
+      from { transform: translate(-50%,-50%) scale(0); opacity: .5; }
+      to   { transform: translate(-50%,-50%) scale(1); opacity: 0; }
+    }
+    .click-ripple {
+      position: fixed;
+      width: 180px; height: 180px;
+      border: 2px solid rgba(27,58,91,.4);
+      border-radius: 9999px;
+      animation: click-ripple .7s ease-out forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ============ 花火 Tag 呼吸光 ============ */
+    @keyframes tag-glow {
+      0%,100% { box-shadow: 0 0 8px rgba(224,178,76,.35); }
+      50%     { box-shadow: 0 0 20px rgba(224,178,76,.75); }
+    }
+    .tag-hanabi { animation: tag-glow 2.4s ease-in-out infinite; }
+
+    /* ============ 減少動態偏好 ============ */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-sky, .cloud, .blob, .scroll-hint, .shimmer-text, .ripple, .drop,
+      .water-sheen, .night-sky::before, .tag-hanabi { animation: none !important; }
+      .hero-rise { animation-duration: .01s; animation-delay: 0s; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-washi text-sumi font-sans antialiased leading-relaxed">
+
+  <!-- 滾動進度條 -->
+  <div id="progress" class="fixed top-0 left-0 h-[3px] w-0 z-[70] bg-gradient-to-r from-kon via-matcha to-aka"></div>
+
+  <!-- ================= 導覽列 (玻璃) ================= -->
+  <header class="fixed top-3 inset-x-0 z-[60] px-4">
+    <nav class="glass max-w-4xl mx-auto rounded-full px-6 h-12 flex items-center justify-between">
+      <a href="#top" class="font-serif font-semibold text-kon tracking-[0.2em] text-sm">九州夏日紀行</a>
+      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm tracking-[0.15em]">
+        <a href="#info" class="text-sumi/70 hover:text-kon transition-colors duration-300">航班住宿</a>
+        <a href="#hanabi" class="text-aka/90 hover:text-aka transition-colors duration-300">花火之夜</a>
+        <a href="#itinerary" class="text-sumi/70 hover:text-kon transition-colors duration-300">每日行程</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= Hero ================= -->
+  <section id="top" class="relative h-[100svh] min-h-[620px] flex items-center justify-center overflow-hidden">
+    <!-- 天空：漸層 + 緩慢放大 -->
+    <div class="hero-sky absolute -inset-[6%]" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#EAF1F4] via-washi to-sand"></div>
+      <!-- 夏陽 -->
+      <div class="absolute top-[14%] right-[12%] w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br from-kin/30 to-aka/10 blur-sm"></div>
+      <div class="absolute top-[14%] right-[12%] w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-kin/10 blur-3xl scale-150"></div>
+    </div>
+
+    <!-- 漂浮雲 -->
+    <div class="cloud w-72 h-14 top-[18%]" style="animation-duration: 95s; animation-delay: -20s;" aria-hidden="true"></div>
+    <div class="cloud w-96 h-16 top-[32%]" style="animation-duration: 130s; animation-delay: -70s; opacity:.7;" aria-hidden="true"></div>
+    <div class="cloud w-56 h-10 top-[10%]" style="animation-duration: 80s; animation-delay: -45s; opacity:.6;" aria-hidden="true"></div>
+
+    <!-- 巨大「九」字浮水印 -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" aria-hidden="true">
+      <span class="font-serif font-black text-kon/[0.045] leading-none" style="font-size: clamp(20rem, 58vw, 46rem);">九</span>
+    </div>
+
+    <!-- 視差山景 (3 層) -->
+    <div class="absolute inset-x-0 bottom-0 pointer-events-none" aria-hidden="true">
+      <svg data-depth="14" class="pl-layer absolute bottom-0 left-1/2 -translate-x-1/2 w-[170%] sm:w-[125%] max-w-none text-kon/[0.05]" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 300 L240 90 L400 200 L600 20 L820 220 L960 110 L1200 300 Z" fill="currentColor"/>
+      </svg>
+      <svg data-depth="26" class="pl-layer absolute bottom-0 left-1/2 -translate-x-1/2 w-[170%] sm:w-[125%] max-w-none text-kon/[0.08]" viewBox="0 0 1200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 240 L180 130 L360 210 L560 70 L760 220 L980 120 L1200 240 Z" fill="currentColor"/>
+      </svg>
+      <svg data-depth="42" class="pl-layer absolute bottom-0 left-1/2 -translate-x-1/2 w-[170%] sm:w-[125%] max-w-none text-matcha/[0.13]" viewBox="0 0 1200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 170 L140 110 L320 150 L520 80 L740 160 L920 100 L1080 140 L1200 110 L1200 170 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- 漂浮粒子 (木漏れ日塵埃) -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+
+    <!-- 內容 -->
+    <div class="relative text-center px-6">
+      <p class="hero-rise hero-rise-1 font-serif tracking-[0.55em] text-kon/55 text-xs sm:text-sm mb-7">KYUSHU SUMMER JOURNEY</p>
+      <h1 class="hero-rise hero-rise-2 font-serif font-bold text-kon leading-tight drop-shadow-sm" style="font-size: clamp(2.6rem, 7.5vw, 5.2rem);">
+        九州夏日紀行
+      </h1>
+      <p class="hero-rise hero-rise-3 font-serif tracking-[0.28em] mt-5 shimmer-text font-semibold" style="font-size: clamp(1.1rem, 3vw, 1.7rem);">
+        Fukuoka &amp; Kumamoto
+      </p>
+      <div class="hero-rise hero-rise-4 mt-9 inline-flex items-center gap-4 text-sm sm:text-base tracking-[0.18em] text-sumi/70">
+        <span class="h-px w-10 bg-kon/30"></span>
+        <span>7 Days 6 Nights｜2026.08.04 - 08.10</span>
+        <span class="h-px w-10 bg-kon/30"></span>
+      </div>
+      <!-- 統計數字 -->
+      <div class="hero-rise hero-rise-5 mt-10 flex items-center justify-center gap-8 sm:gap-14">
+        <div class="text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-kon"><span class="count" data-count="7">0</span></p>
+          <p class="text-[10px] sm:text-xs tracking-[0.3em] text-sumi/50 mt-1">DAYS</p>
+        </div>
+        <div class="w-px h-10 bg-kon/15"></div>
+        <div class="text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-matcha"><span class="count" data-count="6">0</span></p>
+          <p class="text-[10px] sm:text-xs tracking-[0.3em] text-sumi/50 mt-1">NIGHTS</p>
+        </div>
+        <div class="w-px h-10 bg-kon/15"></div>
+        <div class="text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-aka"><span class="count" data-count="3">0</span></p>
+          <p class="text-[10px] sm:text-xs tracking-[0.3em] text-sumi/50 mt-1">縣域</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#info" class="scroll-hint absolute bottom-7 left-1/2 -translate-x-1/2 text-kon/50 hover:text-kon transition-colors" aria-label="向下捲動">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+    </a>
+  </section>
+
+  <!-- ================= Info Dashboard ================= -->
+  <section id="info" class="relative scroll-mt-24 overflow-hidden">
+    <!-- 光斑：給玻璃卡片折射 -->
+    <div class="blob w-80 h-80 bg-matcha/25 top-10 -left-20" aria-hidden="true"></div>
+    <div class="blob w-96 h-96 bg-kon/20 top-1/3 -right-24" style="animation-delay:-6s" aria-hidden="true"></div>
+    <div class="blob w-72 h-72 bg-aka/20 bottom-0 left-1/3" style="animation-delay:-11s" aria-hidden="true"></div>
+
+    <div class="relative max-w-5xl mx-auto px-6 py-24 sm:py-32">
+      <div class="text-center mb-14 sm:mb-16" data-aos="fade-up">
+        <p class="tracking-[0.45em] text-matcha text-xs mb-3">FLIGHT &amp; STAY</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-kon">航班與住宿</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+        <!-- 去程 -->
+        <div data-aos="fade-up" data-aos-delay="0">
+          <div class="glass card-hover tilt shine h-full rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-2xl" aria-hidden="true">✈️</span>
+              <span class="text-[11px] tracking-[0.2em] px-3 py-1 rounded-full bg-kon text-washi/95">去程 OUTBOUND</span>
+            </div>
+            <p class="text-xs tracking-widest text-sumi/55 mb-2">8/04 (二)・台灣虎航 IT 240</p>
+            <div class="flex items-end gap-3 font-serif text-kon">
+              <div>
+                <p class="text-3xl font-bold">06:15</p>
+                <p class="text-xs tracking-widest text-sumi/60 mt-1">桃園 TPE</p>
+              </div>
+              <div class="flex-1 flex items-center gap-1 pb-6 px-1">
+                <span class="h-px flex-1 bg-gradient-to-r from-transparent via-kon/40 to-kon/40"></span>
+                <svg class="w-5 h-5 text-matcha" fill="currentColor" viewBox="0 0 24 24"><path d="M21.5 15.5l-8-4.5V4a1.5 1.5 0 00-3 0v7l-8 4.5v2l8-2.5v5l-2 1.5v1.5l3.5-1 3.5 1V21l-2-1.5v-5l8 2.5v-1.5z"/></svg>
+                <span class="h-px flex-1 bg-gradient-to-r from-kon/40 via-kon/40 to-transparent"></span>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-bold">09:35</p>
+                <p class="text-xs tracking-widest text-sumi/60 mt-1">福岡 FUK</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 回程 -->
+        <div data-aos="fade-up" data-aos-delay="120">
+          <div class="glass card-hover tilt shine h-full rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-2xl" aria-hidden="true">✈️</span>
+              <span class="text-[11px] tracking-[0.2em] px-3 py-1 rounded-full bg-matcha text-washi/95">回程 INBOUND</span>
+            </div>
+            <p class="text-xs tracking-widest text-sumi/55 mb-2">8/10 (一)・中華航空 CI 195</p>
+            <div class="flex items-end gap-3 font-serif text-kon">
+              <div>
+                <p class="text-3xl font-bold">18:40</p>
+                <p class="text-xs tracking-widest text-sumi/60 mt-1">熊本 KMJ</p>
+              </div>
+              <div class="flex-1 flex items-center gap-1 pb-6 px-1">
+                <span class="h-px flex-1 bg-gradient-to-r from-transparent via-kon/40 to-kon/40"></span>
+                <svg class="w-5 h-5 text-matcha" fill="currentColor" viewBox="0 0 24 24"><path d="M21.5 15.5l-8-4.5V4a1.5 1.5 0 00-3 0v7l-8 4.5v2l8-2.5v5l-2 1.5v1.5l3.5-1 3.5 1V21l-2-1.5v-5l8 2.5v-1.5z"/></svg>
+                <span class="h-px flex-1 bg-gradient-to-r from-kon/40 via-kon/40 to-transparent"></span>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-bold">19:55</p>
+                <p class="text-xs tracking-widest text-sumi/60 mt-1">桃園 TPE</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 住宿：福岡 -->
+        <div data-aos="fade-up" data-aos-delay="180">
+          <div class="glass card-hover tilt shine h-full rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-2xl" aria-hidden="true">🏨</span>
+              <span class="text-[11px] tracking-[0.2em] px-3 py-1 rounded-full border border-kon/30 text-kon">福岡・5 泊</span>
+            </div>
+            <p class="text-xs tracking-widest text-sumi/55 mb-1">8/04 - 8/08</p>
+            <p class="font-serif text-2xl font-bold text-kon">東急天神 STAY</p>
+            <p class="text-sm text-sumi/65 mt-3">天神商圈核心，逛街採買、屋台散步皆步行可達。</p>
+          </div>
+        </div>
+
+        <!-- 住宿：熊本 -->
+        <div data-aos="fade-up" data-aos-delay="260">
+          <div class="glass card-hover tilt shine h-full rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-2xl" aria-hidden="true">🏨</span>
+              <span class="text-[11px] tracking-[0.2em] px-3 py-1 rounded-full border border-matcha/40 text-matcha">熊本・1 泊</span>
+            </div>
+            <p class="text-xs tracking-widest text-sumi/55 mb-1">8/09</p>
+            <p class="font-serif text-2xl font-bold text-kon">熊本城飯店</p>
+            <p class="text-sm text-sumi/65 mt-3">鄰近熊本城與上下通商店街，旅程最終夜的落腳處。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 花火之夜 (Canvas 煙火 + 水面倒影) ================= -->
+  <section id="hanabi" class="night-sky relative scroll-mt-0 overflow-hidden min-h-[92svh] flex items-center">
+    <!-- 上方波浪 (從米白咬入夜空) -->
+    <svg class="absolute top-0 inset-x-0 w-full h-12 sm:h-20 text-washi z-10" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L1440,0 L1440,24 C1200,72 960,8 720,32 C480,56 240,16 0,48 Z" fill="currentColor"/>
+    </svg>
+
+    <!-- 煙火畫布 (含倒影) -->
+    <canvas id="fwCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+
+    <!-- 水面微光 + 漣漪 (下方 28% 是筑後川) -->
+    <div class="absolute inset-x-0 bottom-0 h-[28%] water-sheen" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 h-[28%]" aria-hidden="true">
+      <span class="ripple" style="left:18%; top:30%; animation-delay:0s"></span>
+      <span class="ripple" style="left:72%; top:55%; animation-delay:1.3s"></span>
+      <span class="ripple" style="left:45%; top:75%; animation-delay:2.6s"></span>
+      <span class="ripple" style="left:88%; top:25%; animation-delay:3.4s"></span>
+    </div>
+
+    <div class="relative z-20 max-w-5xl mx-auto px-6 py-28 sm:py-36 w-full">
+      <div class="text-center mb-10 sm:mb-14" data-aos="fade-up">
+        <p class="tracking-[0.5em] text-kin text-xs mb-4">NIGHT OF HANABI</p>
+        <h2 class="font-serif font-bold text-washi" style="font-size: clamp(2rem, 5.5vw, 3.6rem);">筑後川花火大會</h2>
+        <p class="font-serif tracking-[0.3em] text-washi/60 mt-3 text-sm sm:text-base">CHIKUGO RIVER FIREWORKS FESTIVAL</p>
+      </div>
+
+      <div class="max-w-xl mx-auto" data-aos="zoom-in" data-aos-delay="150">
+        <div class="glass-dark card-hover tilt relative rounded-3xl p-7 sm:p-9 text-washi/90 overflow-hidden">
+          <!-- 玻璃上的凝結水珠 -->
+          <span class="drop" style="left:8%;  top:6%;  animation-delay:0s"></span>
+          <span class="drop" style="left:90%; top:10%; animation-delay:2.2s; transform:scale(.8)"></span>
+          <span class="drop" style="left:75%; top:4%;  animation-delay:4.5s; transform:scale(1.15)"></span>
+          <span class="drop" style="left:22%; top:12%; animation-delay:5.8s; transform:scale(.7)"></span>
+
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-[11px] tracking-[0.25em] text-kin">DAY 2・8/05 (三) 夜</span>
+            <span class="tag-hanabi text-[11px] tracking-wider px-3 py-1 rounded-full bg-kin/90 text-yoru font-medium">🎆 本旅程最高潮</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-washi mb-4">萬發煙火，在川面上綻放</h3>
+          <p class="text-sm sm:text-[15px] leading-loose text-washi/75">
+            西日本最具代表性的夏夜祭典之一。午後 14:00 先到會場佔位，
+            傍晚在川風中等待入夜——當第一發煙火升空，整條筑後川都會被點亮。
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="text-[11px] tracking-wider px-3 py-1 rounded-full border border-washi/25 text-washi/80">📍 久留米・京町／篠原會場</span>
+            <span class="text-[11px] tracking-wider px-3 py-1 rounded-full border border-washi/25 text-washi/80">🕑 14:00 鋪野餐墊佔位</span>
+            <span class="text-[11px] tracking-wider px-3 py-1 rounded-full border border-washi/25 text-washi/80">☀️ 遮陽傘・手持風扇・飲用水</span>
+          </div>
+          <a href="#day2" class="mt-7 inline-flex items-center gap-2 text-sm tracking-[0.2em] text-kin hover:text-washi transition-colors duration-300 group">
+            查看 DAY 2 完整行程
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下方波浪 (咬入淺沙) -->
+    <svg class="absolute bottom-0 inset-x-0 w-full h-12 sm:h-20 text-sand z-10" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,80 L1440,80 L1440,48 C1180,8 940,64 700,40 C460,16 220,60 0,28 Z" fill="currentColor"/>
+    </svg>
+  </section>
+
+  <!-- ================= Itinerary Timeline ================= -->
+  <section id="itinerary" class="relative scroll-mt-24 bg-sand overflow-hidden">
+    <div class="blob w-96 h-96 bg-matcha/20 top-40 -right-28" aria-hidden="true"></div>
+    <div class="blob w-80 h-80 bg-kon/15 top-[45%] -left-24" style="animation-delay:-8s" aria-hidden="true"></div>
+    <div class="blob w-72 h-72 bg-kin/20 bottom-20 right-1/4" style="animation-delay:-13s" aria-hidden="true"></div>
+
+    <div class="relative max-w-5xl mx-auto px-6 py-24 sm:py-32">
+      <div class="text-center mb-16 sm:mb-24" data-aos="fade-up">
+        <p class="tracking-[0.45em] text-matcha text-xs mb-3">ITINERARY</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-kon">每日行程</h2>
+      </div>
+
+      <div id="tlContainer" class="relative">
+        <!-- 垂直線：底軌 + 隨滾動生長的漸層填色 -->
+        <div class="tl-track absolute top-2 bottom-2 left-[15px] md:left-1/2 w-[2px] md:-translate-x-1/2 rounded-full overflow-hidden" aria-hidden="true">
+          <div id="tlFill" class="tl-fill w-full rounded-full"></div>
+        </div>
+
+        <ol class="space-y-14 md:space-y-20">
+
+          <!-- Day 1 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-kon" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-1" data-aos="fade-right">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 1・8/04 (二)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">抵達福岡・牛腸鍋與市區漫步</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">🍲 牛腸鍋</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-aka/10 text-aka border border-aka/25">🏮 中洲屋台</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">⛩️ 櫛田神社</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">清晨</span><span>半夜由台中出發前往桃園機場，06:15 搭乘 IT 240 起飛</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>09:35 抵達福岡。入境後透過機場行李寄送服務，將大件行李直送「東急天神 STAY」，輕裝前往博多市區</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">探勘</span><span>順路至博多站筑紫口（羅森・福岡東方飯店一樓），確認 8/06 KLOOK 行程的集合點</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">午餐</span><span>直接前往博多運河城，享用牛腸鍋</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">下午</span><span>餐後於運河城逛街，散步至一旁的櫛田神社參拜</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">晚間</span><span>傍晚回天神商圈辦理入住、稍作休息，再散步至中洲屋台體驗當地宵夜文化</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 2：花火 -->
+          <li id="day2" class="relative scroll-mt-32 md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-aka" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-2" data-aos="fade-left">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8 !border-aka/40 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-aka/10" aria-hidden="true"></div>
+                <p class="text-xs tracking-[0.3em] text-aka mb-1.5">DAY 2・8/05 (三)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">神社參拜・筑後川花火大會</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="tag-hanabi text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-aka text-white">🎆 筑後川花火大會</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">🍜 久留米豚骨拉麵</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">⛩️ 水天宮</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>前往博多住吉神社參拜</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">中午</span><span>搭乘 JR 或西鐵前往久留米市，漫步至水天宮，午餐品嚐道地的久留米豚骨拉麵</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">14:00</span><span>前往花火會場（京町或篠原會場），鋪野餐墊佔位</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">晚間</span><span>欣賞筑後川花火大會 ✨ 結束後隨人潮搭車返回天神休息</span></li>
+                </ul>
+                <div class="mt-5 flex items-start gap-2.5 rounded-xl bg-aka/10 border border-aka/25 px-4 py-3 text-[13px] leading-relaxed text-sumi/75">
+                  <span aria-hidden="true">☀️</span>
+                  <span>夏日河畔久候，需備妥遮陽傘、手持風扇與大量飲用水防暑。</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 3 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-kon" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-1" data-aos="fade-right">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 3・8/06 (四)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">九州神話與自然絕景一日遊</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">⛰️ 高千穗峽</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">⛩️ 上色見熊野座神社</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">🪨 天安河原</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>依約至博多站筑紫口的羅森集合，出發 KLOOK 一日遊</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">全日</span><span>走訪上色見熊野座神社 → 高千穗峽 → 天岩戶神社 → 天安河原</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">晚間</span><span>約 18:00–19:00 返回福岡市區，直接在博多或天神商圈吃晚餐，讓雙腿休息</span></li>
+                </ul>
+                <div class="mt-5 flex items-start gap-2.5 rounded-xl bg-matcha/10 border border-matcha/25 px-4 py-3 text-[13px] leading-relaxed text-sumi/75">
+                  <span aria-hidden="true">👟</span>
+                  <span>全日需大量步行與爬階，建議穿著好走的運動鞋。</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 4 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-kon" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-2" data-aos="fade-left">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 4・8/07 (五)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">天神商圈・全日自由逛街</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-aka/10 text-aka border border-aka/25">🐹 Chiikawa Land</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">📚 Mandarake</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">💊 藥妝保健品</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">朝聖</span><span>福岡 PARCO 的 Chiikawa Land，或至 Mandarake（まんだらけ）尋找迷宮飯、哆啦A夢等周邊與二手收藏</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">採買</span><span>天神地下街與周邊藥妝店購買日常藥妝，並補齊高濃度魚油、鎂等保健品</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">服飾</span><span>至 Mina 天神（UNIQLO、GU、Loft）採購服飾與雜貨</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 5 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-kon" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-1" data-aos="fade-right">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 5・8/08 (六)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">太宰府半日遊・市區補買</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">⛩️ 太宰府天滿宮</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">🍡 梅枝餅</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-aka/10 text-aka border border-aka/25">🤖 1:1 鋼彈</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>從西鐵天神站搭車直達太宰府。參觀天滿宮、逛表參道品嚐梅枝餅，欣賞隈研吾設計的星巴克</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">下午</span><span>返回福岡市區。可前往 Lalaport 福岡觀賞 1:1 鋼彈，或在市區補齊尚未買夠的伴手禮</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 6 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-matcha" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-2" data-aos="fade-left">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 6・8/09 (日)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">新幹線移動・熊本城下町</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">🏯 熊本城</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-aka/10 text-aka border border-aka/25">🐻 熊本熊廣場</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">🍱 勝烈亭豬排</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>從 JR 博多站搭乘新幹線前往熊本（車程約 40–50 分鐘）</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">中午</span><span>轉乘熊本市電至「熊本城飯店」寄放行李</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">下午</span><span>參觀熊本城、櫻之馬場城彩苑（可品嚐芥末蓮藕等特色小吃），隨後步行至鶴屋百貨的熊本熊廣場</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">晚間</span><span>於上下通商店街逛街，晚餐安排勝烈亭豬排</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Day 7 -->
+          <li class="relative md:grid md:grid-cols-2 md:gap-14">
+            <div class="tl-dot absolute left-[15px] md:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-kon" aria-hidden="true"></div>
+            <div class="pl-10 md:pl-0 md:col-start-1" data-aos="fade-right">
+              <div class="glass card-hover tilt rounded-3xl p-6 sm:p-8">
+                <p class="text-xs tracking-[0.3em] text-matcha mb-1.5">DAY 7・8/10 (一)</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-kon mb-1">熊本最後巡禮・返台</h3>
+                <div class="flex flex-wrap gap-2 my-4">
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-matcha/15 text-matcha border border-matcha/25">🌿 水前寺成趣園</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">🛍️ 櫻町購物中心</span>
+                  <span class="text-[11px] tracking-wider px-2.5 py-1 rounded-full bg-kon/10 text-kon border border-kon/20">✈️ CI 195 返台</span>
+                </div>
+                <ul class="space-y-3 text-sm sm:text-[15px] text-sumi/80">
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">上午</span><span>前往水前寺成趣園散步，或至櫻町購物中心（Sakura Machi Kumamoto）、上下通商店街進行最後採購與早午餐</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">15:30</span><span>回熊本城飯店領取行李，步行至旁邊的櫻町巴士總站</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">15:45</span><span>搭乘機場利木津巴士（15:45–16:00 區間發車），約 50 分鐘直達阿蘇熊本機場</span></li>
+                  <li class="flex gap-3"><span class="shrink-0 w-11 text-kon/60 font-medium">18:40</span><span>搭乘 CI 195 班機返台</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="relative bg-konDeep text-washi overflow-hidden">
+    <svg class="absolute top-0 inset-x-0 w-full h-10 sm:h-14 text-sand" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L1440,0 L1440,16 C1160,56 880,4 600,28 C360,48 160,16 0,36 Z" fill="currentColor"/>
+    </svg>
+    <div class="relative py-24 text-center">
+      <p class="font-serif font-semibold tracking-[0.35em] text-lg mb-3">九州夏日紀行</p>
+      <p class="text-xs tracking-[0.3em] text-washi/45 mb-8">2026.08.04 - 08.10・FUKUOKA &amp; KUMAMOTO</p>
+      <p class="font-serif text-kin/90 tracking-[0.5em] text-sm">良い旅を。</p>
+    </div>
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = matchMedia('(pointer: fine)').matches;
+    const DPR = Math.min(devicePixelRatio || 1, 2);
+
+    /* ============ AOS ============ */
+    AOS.init({
+      duration: 850,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 90,
+      disable: false,
+    });
+
+    /* ============ 滾動進度條 + 時間軸生長 + 節點點亮 ============ */
+    const progress = document.getElementById('progress');
+    const tlContainer = document.getElementById('tlContainer');
+    const tlFill = document.getElementById('tlFill');
+    const dots = [...document.querySelectorAll('.tl-dot')];
+    let ticking = false;
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - innerHeight;
+        progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+
+        const r = tlContainer.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / r.height));
+        tlFill.style.height = (p * 100) + '%';
+
+        const threshold = innerHeight * 0.72;
+        dots.forEach(d => d.classList.toggle('lit', d.getBoundingClientRect().top < threshold));
+      });
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ============ 數字 count-up ============ */
+    document.querySelectorAll('.count').forEach(el => {
+      const target = +el.dataset.count;
+      if (reduced) { el.textContent = target; return; }
+      const t0 = performance.now() + 1700; // 等 hero 進場
+      const dur = 1100;
+      (function tick(now) {
+        const k = Math.min(1, Math.max(0, (now - t0) / dur));
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+
+    /* ============ Hero 視差山景 (滑鼠) ============ */
+    const hero = document.getElementById('top');
+    const layers = [...document.querySelectorAll('.pl-layer')];
+    if (finePointer && !reduced) {
+      hero.addEventListener('mousemove', e => {
+        const cx = (e.clientX / innerWidth - 0.5);
+        const cy = (e.clientY / innerHeight - 0.5);
+        layers.forEach(l => {
+          const d = +l.dataset.depth;
+          l.style.transform = `translateX(calc(-50% + ${(-cx * d).toFixed(1)}px)) translateY(${(-cy * d * 0.4).toFixed(1)}px)`;
+        });
+      });
+      hero.addEventListener('mouseleave', () => {
+        layers.forEach(l => { l.style.transform = ''; });
+      });
+    }
+
+    /* ============ 卡片 3D 傾斜 + 跟隨光暈 ============ */
+    if (finePointer && !reduced) {
+      document.querySelectorAll('.tilt').forEach(card => {
+        let raf = null;
+        card.addEventListener('mousemove', e => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transition = 'transform .12s ease-out, box-shadow .45s';
+            card.style.transform =
+              `perspective(900px) translateY(-8px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
+            card.style.setProperty('--gx', ((px + 0.5) * 100).toFixed(1) + '%');
+            card.style.setProperty('--gy', ((py + 0.5) * 100).toFixed(1) + '%');
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transition = '';
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* ============ 點擊水波紋 ============ */
+    if (!reduced) {
+      addEventListener('pointerdown', e => {
+        const s = document.createElement('span');
+        s.className = 'click-ripple';
+        s.style.left = e.clientX + 'px';
+        s.style.top = e.clientY + 'px';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 750);
+      }, { passive: true });
+    }
+
+    /* ============ Hero 漂浮粒子 (塵埃 / 螢光) ============ */
+    (function heroParticles() {
+      const cvs = document.getElementById('heroCanvas');
+      if (!cvs || reduced) return;
+      const ctx = cvs.getContext('2d');
+      let W = 0, H = 0, parts = [], running = false, rafId = 0;
+
+      function resize() {
+        W = cvs.clientWidth; H = cvs.clientHeight;
+        cvs.width = W * DPR; cvs.height = H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      function spawn() {
+        const n = W < 640 ? 26 : 48;
+        parts = Array.from({ length: n }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.8 + Math.random() * 2.2,
+          vy: -(0.08 + Math.random() * 0.25),
+          wob: Math.random() * Math.PI * 2,
+          ws: 0.003 + Math.random() * 0.008,
+          a: 0.15 + Math.random() * 0.4,
+          gold: Math.random() < 0.45,
+        }));
+      }
+      function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of parts) {
+          p.y += p.vy;
+          p.wob += p.ws;
+          const x = p.x + Math.sin(p.wob) * 18;
+          if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; }
+          const tw = 0.65 + 0.35 * Math.sin(t * 0.002 + p.wob * 3);
+          ctx.beginPath();
+          ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(224,178,76,${(p.a * tw).toFixed(3)})`
+            : `rgba(255,255,255,${(p.a * tw * 0.9).toFixed(3)})`;
+          ctx.fill();
+        }
+        if (running) rafId = requestAnimationFrame(frame);
+      }
+      resize(); spawn();
+      addEventListener('resize', () => { resize(); spawn(); });
+      new IntersectionObserver(([en]) => {
+        running = en.isIntersecting;
+        if (running) rafId = requestAnimationFrame(frame);
+        else cancelAnimationFrame(rafId);
+      }).observe(cvs);
+    })();
+
+    /* ============ 筑後川煙火 (Canvas + 水面倒影) ============ */
+    (function fireworks() {
+      const cvs = document.getElementById('fwCanvas');
+      if (!cvs || reduced) return;
+      const ctx = cvs.getContext('2d');
+      const off = document.createElement('canvas');
+      const octx = off.getContext('2d');
+      let W = 0, H = 0, waterY = 0, running = false, rafId = 0, lastLaunch = 0;
+      const rockets = [], sparks = [];
+      const COLORS = ['#FFD86B', '#FF9DAE', '#A8E6B8', '#9FC3FF', '#FFFFFF', '#F4A988', '#E8B4F0'];
+
+      function resize() {
+        W = cvs.clientWidth; H = cvs.clientHeight;
+        cvs.width = W * DPR; cvs.height = H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        off.width = W; off.height = H;
+        waterY = H * 0.72;
+        octx.clearRect(0, 0, W, H);
+      }
+
+      function launch() {
+        // 由水面高度反推初速，讓爆炸點落在天空 30%~65% 的高度
+        const climb = waterY * (0.35 + Math.random() * 0.35);
+        rockets.push({
+          x: W * (0.15 + Math.random() * 0.7),
+          y: waterY,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -Math.sqrt(2 * 0.055 * climb + 1.6 * 1.6),
+          color: COLORS[(Math.random() * COLORS.length) | 0],
+        });
+      }
+
+      function explode(r) {
+        const n = 60 + (Math.random() * 50 | 0);
+        const twoTone = Math.random() < 0.35 ? COLORS[(Math.random() * COLORS.length) | 0] : null;
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = 4.6 * Math.cbrt(Math.random());
+          const life = 55 + Math.random() * 45;
+          sparks.push({
+            x: r.x, y: r.y,
+            vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+            life, max: life,
+            color: (twoTone && i % 2) ? twoTone : r.color,
+          });
+        }
+      }
+
+      function frame(now) {
+        // 殘影：用 destination-out 淡出 (off 保持透明背景)
+        octx.globalCompositeOperation = 'destination-out';
+        octx.fillStyle = 'rgba(0,0,0,0.16)';
+        octx.fillRect(0, 0, W, H);
+        octx.globalCompositeOperation = 'lighter';
+
+        if (now - lastLaunch > 760 + Math.random() * 500 && rockets.length < 4) {
+          lastLaunch = now;
+          launch();
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx; r.y += r.vy; r.vy += 0.055;
+          octx.beginPath();
+          octx.arc(r.x, r.y, 1.7, 0, Math.PI * 2);
+          octx.fillStyle = 'rgba(255,235,200,.95)';
+          octx.fill();
+          if (r.vy > -1.6) { explode(r); rockets.splice(i, 1); }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy;
+          s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.05;
+          s.life--;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          const k = s.life / s.max;
+          octx.globalAlpha = k;
+          octx.beginPath();
+          octx.arc(s.x, s.y, 1.3 + k * 1.4, 0, Math.PI * 2);
+          octx.fillStyle = s.color;
+          octx.fill();
+        }
+        octx.globalAlpha = 1;
+
+        // 合成：主畫面 + 水面倒影（整段天空翻轉壓縮進水面帶）
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(off, 0, 0, W, H);
+        ctx.save();
+        ctx.globalAlpha = 0.3;
+        ctx.filter = 'blur(2.5px)';
+        ctx.translate(0, H);
+        ctx.scale(1, -(H - waterY) / waterY);
+        ctx.drawImage(off, 0, 0, W, waterY, 0, 0, W, waterY);
+        ctx.restore();
+
+        if (running) rafId = requestAnimationFrame(frame);
+      }
+
+      resize();
+      addEventListener('resize', resize);
+      new IntersectionObserver(([en]) => {
+        running = en.isIntersecting;
+        if (running) { lastLaunch = performance.now(); rafId = requestAnimationFrame(frame); }
+        else cancelAnimationFrame(rafId);
+      }, { threshold: 0.12 }).observe(cvs);
+    })();
+  })();
+  </script>
+</body>
+</html>
